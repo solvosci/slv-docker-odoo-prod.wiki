@@ -42,7 +42,8 @@ Simply copy & paste from other similar addon and remove those files that couldn'
 * `summary` should be a human/user brief description.
 * Use `LGPL-3` license in general, but if module depends on an OCA one, use `AGLP-3` instead.
 * `website` should obviously match target repo.
-* `depends` is a key feature. Don't forget a module dependency, is a common mistake, and could lead to a lot of problems later! And don't repeat dependencies (e.g. if purchase_stock dependency is present, `purchase` and `stock` are totally unnecessary), please take some time inspecting it, and you'll learn about addon Odoo/OCA key addons hierarchical tree, it could be very useful.
+* `depends` is a key feature. Don't forget a module dependency, is a common mistake, and could lead to a lot of problems later! And don't repeat dependencies (e.g. if purchase_stock dependency is present, `purchase` and `stock` are totally unnecessary), please take some time inspecting it, and you'll learn about addon Odoo/OCA key addons hierarchical tree, it could be very useful. Add `slv-` or OCA repo to oca_dependencies.txt file when an external dependency is required.
+* `python-depends` use is stranger, but should be added anyway. And, in that case, `requirements.txt` python library reference (that's the most important thing).
 
 ### Data, models & views
 
