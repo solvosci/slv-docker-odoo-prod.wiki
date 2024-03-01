@@ -1,14 +1,14 @@
 # Odoo SLV contribution brief guidelines
 
-## Introduction
+## 1. Introduction
 
 This brief guide will try to help Odoo addons creation and update/bugfix, preserving common procedures and style for SLV contributions.
 
 A very complete and useful guide can be found, for OCA contributions, in [this link](https://github.com/OCA/odoo-community.org/blob/master/website/Contribution/CONTRIBUTING.rst).
 
-## New module basics
+## 2. New module basics
 
-### Before is created...
+### 2.1. Before is created...
 
 Before creating an addon, these are the right questions we should do ourselves:
 * (1) _Does the functionality required already exist?_
@@ -26,17 +26,17 @@ For (2) question, check the following:
 
 If the decision is creating a new addon, please continue reading this page.
 
-### Placement & naming
+### 2.2. Placement & naming
 
 Placing the addon in the right location and naming it properly could save a lot of time later. For you in the future and for team in general:
 * Depending on module functionality, select de `slv-` proper repository. When module is a glue/bridge one between different repos, please call team expert ;)
 * Module name is very important. Please go from general to particular. No matter if it seems to be long, a very short name could lead to confusion, and it could be reserved to very general base/app addons. Prefix/refer to addon you are inheriting from.
 
-### Module structure
+### 2.3. Module structure
 
 Simply copy & paste from other similar addon and remove those files that couldn't be reused.
 
-### Manifest
+### 2.4. Manifest
 
 * A brief `name`, remembering module name is a good option.
 * `summary` should be a human/user brief description.
@@ -45,28 +45,28 @@ Simply copy & paste from other similar addon and remove those files that couldn'
 * `depends` is a key feature. Don't forget a module dependency, is a common mistake, and could lead to a lot of problems later! And don't repeat dependencies (e.g. if `purchase_stock` dependency is present, `purchase` and `stock` are totally unnecessary), please take some time inspecting it, and you'll learn about addon Odoo/OCA key addons hierarchical tree, it could be very useful. Add `slv-` or OCA repo to `oca_dependencies.txt` file when an external dependency is required.
 * `python-depends` use is stranger, but should be added anyway. And, in that case, `requirements.txt` python library reference (that's the most important thing).
 
-### Data, models & views
+### 2.5. Data, models & views
 
 * For both, separate model definitions and model views in standalone files. Call the files as `my_model.py` and `my_model_views.xml` respectively.
 * For actions and menus, `my_module_menus.xml` could be a good option.
 * For data, `my_model_data.xml` as well.
 
-### Security
+### 2.6. Security
 
 * For new models, a good practice could be create two level access (or even three, is access for everyone is needed).
 * Don't take in account security definitions in the latest phases of the development, because it could force to a lot of stuff and fixes later.
 
-### Translations
+### 2.7. Translations
 
 Leave them to the end. During addon development use english without no fear. Make a little effort selecting good and short descriptions in general. Use Odoo conventions (call the things as Odoo often does), and also take in account users! 
 
-### Readme
+### 2.8. Readme
 
 Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-readme` of [OCA maintainers repo](https://github.com/OCA/maintainer-tools/) only when addon seems to be finished (has already passed the first revision, that could affect manifest information).
 
-## New module in depth
+## 3. New module in depth
 
-### Creating a new model
+### 3.1. Creating a new model
 
 * Select a good name, taking in account other related existing models. E.g. if we want to create a new model that will create categories for purchase orders, a good name should be `purchase.order.category`.
 * Place it in a single python file, replacing `.` with `_` in the file name.
@@ -76,12 +76,12 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 * Don't create a `1,1,1,1` ACL by default, unless the model represents master data (e.g. category for purchase orders).
 * If `company_id` field is included, create the company global record rule.
 
-### Inheriting from an existing model
+### 3.2. Inheriting from an existing model
 
 * Look at `depends` in manifest, ensure that this model dependency is included (the base module that belongs to, or an advanced one if required).
 * If new fields are added, pay attention if affected model often has a lot of records (like `account.move.line`, `stock.move` and `stock.move.line`). Then, field initialization is very important, specially for computed stored fields. See hooks and migrations considerations. At this point, developer environments and production environments are very different during addon installations!
 
-### Field definition key features
+### 3.3. Field definition key features
 
 * Field name should be representative, and should be identificable listing together with other fields of the model (specially for `res.company` and `res.config.settings` models). If field type is `Many2one` should end with `_id`, and `Many2many` and One2many with `_ids`.
 * `string` attribute should only be defined if camel case conversion from field name differs than desired.
@@ -92,7 +92,7 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 * When the field is a technical one (it hasn't an obvious usage in frontend) add a `help` detailed attribute.
 * Be careful with computed fields definition. When field will only be used in form views, it should be non-stored, as the simplest way (in this cases, think about `compute_sudo=True` possibility sometimes). Otherwise, e.g. when is used in search or tree views, make it `store=True`. In this last case, if user can even edit it, `readonly=False`. For compute methods considerations, see below.
 
-### CRUD method inheritance
+### 3.4. CRUD method inheritance
 
 * For `create()` redefinition, look at base implementation of the model and determine if `@api.model` (older Odoo versions) or `@api.model_create_multi` (newer versions) was used, and use the same one. Don't suppose by default the non-multi way!!
 * For `write()` redefinition remember that's always a `multi` method, so `self.my_field` access should be avoided. Use a for loop or even better, use Odoo ORM recordset capabilities and update subsets together, remember that `filtered()` and recordsets addition and subtract operations are your friends!
@@ -100,51 +100,51 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 * If you're adding some validations, think about using `@api.constrains` instead, when possible.
 * When some fields are python-updated across both `create()` and `write()` methods, think about if those fields could be computed instead.
 
-### Compute methods
+### 3.5. Compute methods
 
 * For non-stored fields, don't use `@api.depends` for the method (it actually be called always). Ensure that every record field will be set, so be carefull with `if` statements without the following `else` (otherwise sometimes an error could be fired).
 * For stored fields, ensure that every field called in our computed field calculation is included in `@api.depends` field definition. Remember that this method is still `multi`, when possible use ORM recordset capabilities.
 * Compute methods for stored fields will be called during addon installation or update, when field is added. Ensure that it won't be a potential problem during final installation (define hook/migration scripts if needed).
 
-### New methods
+### 3.6. New methods
 
 * When defining methods remember that not only we have the possibility of parameters definition (with or without default values), but also environment context values.
 * Think about later inheritance, but it's not strictly needed (we can refactor later).
 * New methods could be useful for code reuse or prepare ones (for `create()` values).
 * When we're inspecting or updating a model from other model class, this could be placed in a method of target model.
 
-### Existing methods inheritance
+### 3.7. Existing methods inheritance
 
 * Every method inheritance should strictly call `super()` method ensuring passing current parameters, so original code integrity is granted.
 * NEVER NEVER fully overwrite original call because we can't find another way to obtain the desired behavior. In that case please ask for Odoo Team experts and we'll find a solution together.
 * `self.env.context` could be your friend in very complicated cases!
 
-### View definition key features
+### 3.8. View definition key features
 
 TODO
 
-### Report definition key features
+### 3.9. Report definition key features
 
 TODO
 
-### Menus & settings
+### 3.10. Menus & settings
 
 TODO
 
-### Hooks
+### 3.11. Hooks
 
 TODO 
 
-### Github PR & commits protocol
+### 3.12. Github PR & commits protocol
 
 TODO 
 
-## Update a module in depth
+## 4. Update a module in depth
 
-### In general...
+### 4.1. In general...
 
 TODO
 
-### Github PR & commits protocol
+### 4.2. Github PR & commits protocol
 
 TODO
