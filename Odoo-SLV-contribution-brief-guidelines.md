@@ -30,7 +30,7 @@ If the decision is creating a new addon, please continue reading this page.
 
 Placing the addon in the right location and naming it properly could save a lot of time later. For you in the future and for team in general:
 * Depending on module functionality, select de `slv-` proper repository. When module is a glue/bridge one between different repos, please call team expert ;)
-* Module name is very important. Please go from general to particular. No matter if it seems to be long, a very short name could lead to confusion, and it could be reserved to very general base/app addons. Prefix/refer to addon from you are inheriting.
+* Module name is very important. Please go from general to particular. No matter if it seems to be long, a very short name could lead to confusion, and it could be reserved to very general base/app addons. Prefix/refer to addon you are inheriting from.
 
 ### Module structure
 
@@ -42,7 +42,7 @@ Simply copy & paste from other similar addon and remove those files that couldn'
 * `summary` should be a human/user brief description.
 * Use `LGPL-3` license in general, but if module depends on an OCA one, use `AGLP-3` instead.
 * `website` should obviously match target repo.
-* `depends` is a key feature. Don't forget a module dependency, is a common mistake, and could lead to a lot of problems later! And don't repeat dependencies (e.g. if purchase_stock dependency is present, `purchase` and `stock` are totally unnecessary), please take some time inspecting it, and you'll learn about addon Odoo/OCA key addons hierarchical tree, it could be very useful. Add `slv-` or OCA repo to oca_dependencies.txt file when an external dependency is required.
+* `depends` is a key feature. Don't forget a module dependency, is a common mistake, and could lead to a lot of problems later! And don't repeat dependencies (e.g. if `purchase_stock` dependency is present, `purchase` and `stock` are totally unnecessary), please take some time inspecting it, and you'll learn about addon Odoo/OCA key addons hierarchical tree, it could be very useful. Add `slv-` or OCA repo to `oca_dependencies.txt` file when an external dependency is required.
 * `python-depends` use is stranger, but should be added anyway. And, in that case, `requirements.txt` python library reference (that's the most important thing).
 
 ### Data, models & views
@@ -62,6 +62,58 @@ Leave them to the end. During addon development use english without no fear. Mak
 
 ### Readme
 
-Always fill CONTRIBUTORS.rst and DESCRIPTION.rst files. Use oca-gen-addon-readme of [OCA maintainers repo](https://github.com/OCA/maintainer-tools/) only when addon seems to be finished (has already passed the first revision, that could affect manifest information).
+Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-readme` of [OCA maintainers repo](https://github.com/OCA/maintainer-tools/) only when addon seems to be finished (has already passed the first revision, that could affect manifest information).
 
-TODO continue...
+## New module in depth
+
+### Creating a new model
+
+* Select a good name, taking in account other related existing models. E.g. if we want to create a new model that will create categories for purchase orders, a good name should be `purchase.order.category`.
+* Place it in a single python file, replacing `.` with `_` in the file name.
+* Always include a very brief `_description`.
+* Setup a default `_order` criteria.
+* Add `name`, `company_id` and `active` fields when needed (they're usually needed, but not always, think about it).
+* Don't create a `1,1,1,1` ACL by default, unless the model represents master data (e.g. category for purchase orders).
+* If `company_id` field is included, create the company global record rule.
+
+### Inheriting from an existing model
+
+TODO
+
+### Field definition key features
+
+TODO
+
+### CRUD method inheritance
+
+TODO
+
+### New methods
+
+TODO
+
+### Existing methods inheritance
+
+TODO
+
+### View definition key features
+
+TODO
+
+### Hooks
+
+TODO 
+
+### Github PR & commits protocol
+
+TODO 
+
+## Update a module in depth
+
+### In general...
+
+TODO
+
+### Github PR & commits protocol
+
+TODO
