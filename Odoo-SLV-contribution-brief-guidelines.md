@@ -94,7 +94,11 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 
 ### CRUD method inheritance
 
-TODO
+* For `create()` redefinition, look at base implementation of the model and determine if `@api.model` (older Odoo versions) or `@api.model_create_multi` (newer versions) was used, and use the same one. Don't suppose by default the non-multi way!!
+* For `write()` redefinition remember that's always a `multi` method, so `self.my_field` access should be avoided. Use a for loop or even better, use Odoo ORM recordset capabilities and update subsets together, remember that `filtered()` and recordsets addition and subtract operations are your friends!
+* For `unlink()` usage, remember that is also multi and look at OCA examples for usages and options, because its usage is not frequent.
+* If you're adding some validations, think about using `@api.constrains` instead, when possible.
+* When some fields are python-updated across both `create()` and `write()` methods, think about if those fields could be computed instead.
 
 ### Compute methods
 
