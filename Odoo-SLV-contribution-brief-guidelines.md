@@ -102,15 +102,22 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 
 ### Compute methods
 
-TODO
+* For non-stored fields, don't use `@api.depends` for the method (it actually be called always). Ensure that every record field will be set, so be carefull with `if` statements without the following `else` (otherwise sometimes an error could be fired).
+* For stored fields, ensure that every field called in our computed field calculation is included in `@api.depends` field definition. Remember that this method is still `multi`, when possible use ORM recordset capabilities.
+* Compute methods for stored fields will be called during addon installation or update, when field is added. Ensure that it won't be a potential problem during final installation (define hook/migration scripts if needed).
 
 ### New methods
 
-TODO
+* When defining methods remember that not only we have the possibility of parameters definition (with or without default values), but also environment context values.
+* Think about later inheritance, but it's not strictly needed (we can refactor later).
+* New methods could be useful for code reuse or prepare ones (for `create()` values).
+* When we're inspecting or updating a model from other model class, this could be placed in a method of target model.
 
 ### Existing methods inheritance
 
-TODO
+* Every method inheritance should strictly call `super()` method ensuring passing current parameters, so original code integrity is granted.
+* NEVER NEVER fully overwrite original call because we can't find another way to obtain the desired behavior. In that case please ask for Odoo Team experts and we'll find a solution together.
+* `self.env.context` could be your friend in very complicated cases!
 
 ### View definition key features
 
