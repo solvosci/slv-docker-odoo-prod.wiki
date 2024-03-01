@@ -78,13 +78,25 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 
 ### Inheriting from an existing model
 
-TODO
+* Look at `depends` in manifest, ensure that this model dependency is included (the base module that belongs to, or an advanced one if required).
+* If new fields are added, pay attention if affected model often has a lot of records (like `account.move.line`, `stock.move` and `stock.move.line`). Then, field initialization is very important, specially for computed stored fields. See hooks and migrations considerations. At this point, developer environments and production environments are very different during addon installations!
 
 ### Field definition key features
 
-TODO
+* Field name should be representative, and should be identificable listing together with other fields of the model (specially for `res.company` and `res.config.settings` models). If field type is `Many2one` should end with `_id`, and `Many2many` and One2many with `_ids`.
+* `string` attribute should only be defined if camel case conversion from field name differs than desired.
+* `default` management should be simpler as far as possible, when needed.
+* `copy` is default to `True`, so be careful when leaving it undefined. Think about consequences duplicating a record for each new field and take a decision about it.
+* If the field won't be filled by user across the frontend, the field should be set as `readonly=True`. Don't set it in (every) view if in python definition could be solved.
+* If `required=True` is set in field definition, ensure a `default` value as well.
+* When the field is a technical one (it hasn't an obvious usage in frontend) add a `help` detailed attribute.
+* Be careful with computed fields definition. When field will only be used in form views, it should be non-stored, as the simplest way (in this cases, think about `compute_sudo=True` possibility sometimes). Otherwise, e.g. when is used in search or tree views, make it `store=True`. In this last case, if user can even edit it, `readonly=False`. For compute methods considerations, see below.
 
 ### CRUD method inheritance
+
+TODO
+
+### Compute methods
 
 TODO
 
@@ -97,6 +109,14 @@ TODO
 TODO
 
 ### View definition key features
+
+TODO
+
+### Report definition key features
+
+TODO
+
+### Menus & settings
 
 TODO
 
