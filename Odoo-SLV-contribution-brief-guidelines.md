@@ -138,7 +138,7 @@ For new views and fields,
 * Use `groups` with those fields related to other models that could need security level access. This links with testing, because we often forget that normal user is not `admin` user and shoudn't access every field in views!
 
 For inherited views,
-* Preserve the same `id` for the new view (as complete XMLId will be different anyway, as will be prefixed by our module name). That will help us identifying which views inherit from other one.
+* Preserve the same `id` for the new view (as complete `XMLId` will be different anyway, as will be prefixed by our module name). That will help us identifying which views inherit from other one.
 * For the `name`, repeat base view one, adding e.g. (in `my_module`) at the end of the description.
 * Don't use `groups_id` if possible for security access, because it's removed in v16.
 * Use clear and as far as simpler `xpath` definitions in `form` and `search` views, but those definitions will be unique and secure anyway (not ambiguous). In `tree` views it's easier to use direct field definitions instead of XPath.
@@ -151,20 +151,29 @@ For inherited views,
 * Sometimes the same views could be used for different reports (and we can save a lot of time and avoid copy & paste templates) using report parameters.
 * Remember that `<template>` will be accessed for different roles, but is usual they should be render the same report. This imply that we often call `sudo()` when making an output for certain fields or python expressions within templates.
 * `xpath` expressions could be very complex here. Please ensure that will work always, making them complex if needed.
-* Use `t-field` when possible, even for related fields. `t-esc` / `t-raw` (or t-out in later versions) usage shoulb be used only if the situation is required.
+* Use `t-field` when possible, even for related fields. `t-esc` / `t-raw` (or `t-out` in later versions) usage shoulb be used only if the situation is required.
 * Try simple python expressions within templates without fear! Remember `sudo()` usage when needed. If expressions become very complex, we could simply move them to python methods that return desired result, even dictionaries, lists and recordsets!
 
 ### 3.10. Menus & settings
 
-TODO
+* For a module that add new methods, we should think about the better place for menus that enable access to this new data. They should usually be main menus in an existing app for specific models, Configure menu for master data, and Reporting for report definitions.
+* An special case are general parameters, that must be placed in `res.config.settings` menu.
+* When settings are added, we should tank about them in `README` description or `USAGE`.
 
 ### 3.11. Hooks
 
-TODO 
+* For new computed stored fields for existing models, a pre-init hook (that force us to even create field in database tables) could be needed. Think about production database volume for this model now or in the future (if there are more than 100,000 records, or more than 1,000 and a complex compute definition, we should consider it). Stock move and account move models are typical cases for this.
+* When initialization depends on a very complex method, it could be called in post-init hook instead.
+* There are plenty of examples in OCA modules anyway for pre and post.
 
 ### 3.12. Github PR & commits protocol
 
-TODO 
+* Follow general conventions, adopted from OCA, for PR definitions and commits structure as well.
+* Each PR should have a single commit with the desired functionality (new addon, or improvement or fix of an existing one). Squashing once finished your development will be very useful!
+* Sometimes make more than a commit could be recommended anyway, please tell Odoo Team expert.
+* Commits title should be `[ADD] my_module` for a new module, `[IMP] my_module: single-line improvement description` for an improvement and `[FIX] my_module: single-line bug description` for a bugfix.
+* We can add a detailed comment for a commit (that will be automatically placed in PR description when pushing and creating PR from scratch) when needed, specially for a key fix or improvement.
+* Commits are usually Odoo version agnostic, and version won't be included. For the PR, that will be named as commit do, it's the opposite: we must prefix it with Odoo version (e.g. `[15.0][FIX] my_module: brief desc of bug`)
 
 ## 4. Update a module in depth
 
