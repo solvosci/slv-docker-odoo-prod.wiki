@@ -121,7 +121,28 @@ Always fill `CONTRIBUTORS.rst` and `DESCRIPTION.rst` files. Use `oca-gen-addon-r
 
 ### 3.8. View definition key features
 
-TODO
+In general,
+
+* Place the actions and views that belong to a model in a separate file (e.g. `my_model_views.xml` for a `my_model` model).
+* Some actions and menus could be placed in a file called `my_module_menu.xml` for a `my_module` addon. This should be the last file included in manifest.
+
+For new views and fields,
+
+* For new models, new views should be needed. Always create at least one `form`, `tree` and `search` view. Others could be optional, but `kanban` should be required for responsive performance, and `graph`, `pivot`, etc when there will be some analytic around the model.
+* For existing models, sometimes a very different view could be needed. Anyway, there's another option: inheriting as `primary` an existing view, so we can create a "new view" (that doesn't change other views behavior) with less effort.
+* `id` should be explicit, like e.g. `view_my_model_form` for the `form` view of `my_model` model.
+* `name` is not very important, unless there are some e.g. `form` views independent, called from different points of our application. In that case, consider use different `priority` value for them, as one of them will be marked as default (the minor one).
+* For `form` views, is a good practice defining a `sheet`, with a `header` and a `button` placeholder, even if we have still no buttons. Anyway they could be added later. Define two columns for fields.
+* For `search` views, always cover `field` search fields and think about useful `filter` and `groupby` definitions.
+* For `tree` views, some fields could be improved with the proper widget (like `selection` fields starting from v14, or boolean fields). Remember `optional` attribute, for secondary fields.
+* Use `groups` with those fields related to other models that could need security level access. This links with testing, because we often forget that normal user is not `admin` user and shoudn't access every field in views!
+
+For inherited views,
+* Preserve the same `id` for the new view (as complete XMLId will be different anyway, as will be prefixed by our module name). That will help us identifying which views inherit from other one.
+* For the `name`, repeat base view one, adding e.g. (in `my_module`) at the end of the description.
+* Don't use `groups_id` if possible for security access, because it's removed in v16.
+* Use clear and as far as simpler `xpath` definitions in `form` and `search` views, but those definitions will be unique and secure anyway (not ambiguous). In `tree` views it's easier to use direct field definitions instead of XPath.
+* NEVER NEVER use `replace`, taking some time and help, 99% of causes could be avoided. If we are in the 1% corner case, define a very low `priority` for the view (e.g. `999`), so that `replace` will be applied at the final of inheritance string and view breaking situations will be minimized.
 
 ### 3.9. Report definition key features
 
@@ -145,6 +166,35 @@ TODO
 
 TODO
 
-### 4.2. Github PR & commits protocol
+### 4.2. Migration scripts
 
 TODO
+
+### 4.3. Github PR & commits protocol
+
+TODO
+
+## 5. Security
+
+### 5.1. In general...
+
+TODO
+
+## 6. Migrations
+
+### 6.1. In general...
+
+TODO
+
+### 6.2. GitHub PR
+
+TODO
+
+## 7. Common issues
+
+TODO
+
+## 8. Testing
+
+TODO
+
