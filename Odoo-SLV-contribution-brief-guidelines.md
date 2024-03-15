@@ -32,9 +32,16 @@ Placing the addon in the right location and naming it properly could save a lot 
 * Depending on module functionality, select de `slv-` proper repository. When module is a glue/bridge one between different repos, please call team expert ;)
 * Module name is very important. Please go from general to particular. No matter if it seems to be long, a very short name could lead to confusion, and it could be reserved to very general base/app addons. Prefix/refer to addon you are inheriting from.
 
-### 2.3. Module structure
+### 2.3. Module(s) structure
 
-Simply copy & paste from other similar addon and remove those files that couldn't be reused.
+* It's very important defining modules structure, in plural. When a general functionality is informed to developers, it could be finally implemented in one or more separated but linked addons.
+* When we start a module development for a desired functionality and we find that has a lot of other module dependencies, it's a clear clue that we should split it on two or more addons!
+* Other strategy that could help as defining a proper module structure should be module reuse. Sometimes (a lot of times, indeed!), a complete set of requirements are end-customer defined, but if we inspect them in depth, we could find a subset that could be useful for other customers, so with a little extra effort we could split it in two addons (that could be placed in the same PR), one generic and the other with the very specific functionality. Think about those addons that we have developed once and installed in two or even more customer installations!
+* An "advanced" or "extension" module should be a very bad idea, I'm sure there are specific and clearly named functionalities (more than one, so more than one module) behind it.
+* Anyway, when a module seems to be large, please call Odoo Team expert for advice.
+
+Once module(s) count are determined,
+* For every single module, simply copy & paste from other similar addon and remove those files that couldn't be reused.
 
 ### 2.4. Manifest
 
