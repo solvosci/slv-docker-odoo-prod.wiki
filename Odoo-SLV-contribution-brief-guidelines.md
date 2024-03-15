@@ -217,7 +217,15 @@ TODO
 * We can add a detailed comment for a commit (that will be automatically placed in PR description when pushing and creating PR from scratch) when needed, specially for a key fix or improvement.
 * Commits are usually Odoo version agnostic, and version won't be included. For the PR, that will be named as commit do, it's the opposite: we must prefix it with Odoo version (e.g. `[15.0][FIX] my_module: brief desc of bug`)
 
-## 9. Testing
+## 9. Testing & revision
 
-TODO
+During development, these two steps should be made:
 
+* It's very important test a new module (or even an improvement of an existing one) with at list two different roles (usually `admin` and `demo` users). With `admin` we could test the whole functionality; with `demo` we could make more advanced testing, like (1) zero permissions around such functionality (testing that no errors are fired using Odoo near that functionality), and (2) lower permissions around functionality (and still works).
+* Other two test complement actions are testing it (specially for new modules) (1) only installing that module from an empty database, and (2) testing it with the whole addons installed (usually customer Test environment). Please take in account that with (1) we're checking our addon is actually independent of other one, and with (2) our addon aren't making interferences with other ones.
+
+For peer revisions,
+
+* We should help our colleagues reviewing their code, as they review our one.
+* Code review is very relevant. Coding with commented protocols help us inspecting it and detecting potential problems even not testing it. Even if we don't know the full list of requirements, a code review could be made.
+* Of course, for a functional review we need certain level of functional requirements knowledge. But even if we have no a depth kwnoledge about it, if we are not the developer, corner cases could be arise and help our teammate.
