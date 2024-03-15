@@ -166,28 +166,20 @@ For inherited views,
 * When initialization depends on a very complex method, it could be called in post-init hook instead.
 * There are plenty of examples in OCA modules anyway for pre and post.
 
-### 3.12. Github PR & commits protocol
-
-* Follow general conventions, adopted from OCA, for PR definitions and commits structure as well.
-* Each PR should have a single commit with the desired functionality (new addon, or improvement or fix of an existing one). Squashing once finished your development will be very useful!
-* Sometimes make more than a commit could be recommended anyway, please tell Odoo Team expert.
-* Commits title should be `[ADD] my_module` for a new module, `[IMP] my_module: single-line improvement description` for an improvement and `[FIX] my_module: single-line bug description` for a bugfix.
-* We can add a detailed comment for a commit (that will be automatically placed in PR description when pushing and creating PR from scratch) when needed, specially for a key fix or improvement.
-* Commits are usually Odoo version agnostic, and version won't be included. For the PR, that will be named as commit do, it's the opposite: we must prefix it with Odoo version (e.g. `[15.0][FIX] my_module: brief desc of bug`)
-
 ## 4. Update a module in depth
 
 ### 4.1. In general...
 
-TODO
+* A lot of "new module in depth" considerations could be useful updating a module, as you can guess.
+* Version bump will be increasing the last number for fixes, and increasing the previous number to the last for minor changes (and then resetting last number). Only the third number should be update for major updates. E.g. from `15.0.1.2.0` to `15.0.1.2.1` for a fix, and then to `15.0.1.3.0` for a minor change.
+* A module update should be fix a problem or add an improvement in this way: it shouldn't need external help (that should be covered by migration scripts) and make a unit with the addon, so installing it after update should be transparent (addon integrity).
+* Be careful with those additions that add new dependencies, don't forget adding them to manifest.
+* During development, we could make rollbacks using Git capabilities, so we can go to a previous version updating it "in the past", and then update them "in the future" again, without no fear and preventing with that tests future update deployment in Production environments. This will be specially important when migration scripts are included.
 
 ### 4.2. Migration scripts
 
-TODO
-
-### 4.3. Github PR & commits protocol
-
-TODO
+* They work in a similar way that installation hooks.
+* Use `openupgradelib` functionalities when possible, because it add some useful features and more log control. There are a lot of examples in OCA repositories.
 
 ## 5. Security
 
@@ -209,7 +201,16 @@ TODO
 
 TODO
 
-## 8. Testing
+## 8. Github PR & commits protocol
+
+* Follow general conventions, adopted from OCA, for PR definitions and commits structure as well.
+* Each PR should have a single commit with the desired functionality (new addon, or improvement or fix of an existing one). Squashing once finished your development will be very useful!
+* Sometimes make more than a commit could be recommended anyway, please tell Odoo Team expert.
+* Commits title should be `[ADD] my_module` for a new module, `[IMP] my_module: single-line improvement description` for an improvement and `[FIX] my_module: single-line bug description` for a bugfix.
+* We can add a detailed comment for a commit (that will be automatically placed in PR description when pushing and creating PR from scratch) when needed, specially for a key fix or improvement.
+* Commits are usually Odoo version agnostic, and version won't be included. For the PR, that will be named as commit do, it's the opposite: we must prefix it with Odoo version (e.g. `[15.0][FIX] my_module: brief desc of bug`)
+
+## 9. Testing
 
 TODO
 
