@@ -146,7 +146,13 @@ For inherited views,
 
 ### 3.9. Report definition key features
 
-TODO
+* Don't use custom `<report>` node, because it's forbidden in recent Odoo versions.
+* Ensure passing context to report views (e.g. like proper `lang` variable).
+* Sometimes the same views could be used for different reports (and we can save a lot of time and avoid copy & paste templates) using report parameters.
+* Remember that `<template>` will be accessed for different roles, but is usual they should be render the same report. This imply that we often call `sudo()` when making an output for certain fields or python expressions within templates.
+* `xpath` expressions could be very complex here. Please ensure that will work always, making them complex if needed.
+* Use `t-field` when possible, even for related fields. `t-esc` / `t-raw` (or t-out in later versions) usage shoulb be used only if the situation is required.
+* Try simple python expressions within templates without fear! Remember `sudo()` usage when needed. If expressions become very complex, we could simply move them to python methods that return desired result, even dictionaries, lists and recordsets!
 
 ### 3.10. Menus & settings
 
