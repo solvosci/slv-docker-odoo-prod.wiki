@@ -195,7 +195,7 @@ Please take in account security considerations during development and testing:
 * When a new model is created, check access for common groups (if model belongs to an existing application) or even create them, for new applications.
 * A universal read ACL could be useful for master data model; otherwise, only lowest-level group should access that model.
 * When adding create, write & unlink access (for user and/or manager group), first think about it. Sometimes some of this access are needed only for background processes (Odoo users shouldn't directly manage this access level), so we can replace it by `sudo()` usage.
-* When a new field is added to an existing model, prevent future security issues when that field is a relational one (Many2one. Onee2many or even Many2many). If possible, don't put security control in field definition but in view `groups` definition. In python code, use `sudo()` if access to that fields is needed, but control from views is not guaranteed.
+* When a new field is added to an existing model, prevent future security issues when that field is a relational one (`Many2one`, `One2many`, `Reference` or even `Many2many`). If possible, don't put security control in field definition but in view `groups` definition. In python code, use `sudo()` if access to that fields is needed, but control from views is not guaranteed.
 * Always use global company record rules when `company_id` field is added. There are a lot of examples in Odoo & OCA addons.
 * Other record rules could be very complex and difficult to understand, but sometimes could be needed anyway. In that cases please look for Odoo Team experts advise.
 * When we define ACLs and record rules, and `sudo()` seems to be required, testing with low & high level access users is even more important!
@@ -229,7 +229,7 @@ TODO
 During development, these two steps should be made:
 
 * It's very important test a new module (or even an improvement of an existing one) with at list two different roles (usually `admin` and `demo` users). With `admin` we could test the whole functionality; with `demo` we could make more advanced testing, like (1) zero permissions around such functionality (testing that no errors are fired using Odoo near that functionality), and (2) lower permissions around functionality (and still works).
-* Other two test complement actions are testing it (specially for new modules) (1) only installing that module from an empty database, and (2) testing it with the whole addons installed (usually customer Test environment). Please take in account that with (1) we're checking our addon is actually independent of other one, and with (2) our addon aren't making interferences with other ones.
+* Other two test complement actions are testing it (specially for new modules) (1) only installing that module from an empty database, and (2) testing it with the whole addons installed (usually customer Test environment). Please take in account that with (1) we're checking our addon is actually independent of other one, and with (2) our addon isn't making interferences with other ones.
 
 For peer revisions,
 
