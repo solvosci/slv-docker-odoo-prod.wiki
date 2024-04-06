@@ -47,6 +47,7 @@ Once module(s) count are determined,
 
 * A brief `name`, remembering module name is a good option.
 * `summary` should be a human/user brief description.
+* A new addon must start from e.g. `16.0.1.0.0` version (for v16), because `16.0` is Odoo major version, and addon starts in its `1.0.0` version.
 * Use `LGPL-3` license in general, but if module depends on an OCA one, use `AGLP-3` instead.
 * `website` should obviously match target repo.
 * `depends` is a key feature. Don't forget a module dependency, is a common mistake, and could lead to a lot of problems later! And don't repeat dependencies (e.g. if `purchase_stock` dependency is present, `purchase` and `stock` are totally unnecessary), please take some time inspecting it, and you'll learn about addon Odoo/OCA key addons hierarchical tree, it could be very useful. Add `slv-` or OCA repo to `oca_dependencies.txt` file when an external dependency is required.
