@@ -143,6 +143,7 @@ For new views and fields,
 * For `form` views, is a good practice defining a `sheet`, with a `header` and a `button` placeholder, even if we have still no buttons. Anyway they could be added later. Define two columns for fields.
 * For `search` views, always cover `field` search fields and think about useful `filter` and `groupby` definitions.
 * For `tree` views, some fields could be improved with the proper widget (like `selection` fields starting from v14, or boolean fields). Remember `optional` attribute, for secondary fields.
+* When a new field is added, it's usually placed in a `form` view from scratch, but we should think about also adding it to other views (like `tree` and `search`), we usually miss it, or original requirements don't demand it. But is a good practice consider it, at lest.
 * Use `groups` with those fields related to other models that could need security level access. This links with testing, because we often forget that normal user is not `admin` user and shoudn't access every field in views!
 
 For inherited views,
