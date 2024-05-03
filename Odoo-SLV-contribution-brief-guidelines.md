@@ -200,6 +200,7 @@ Please take in account security considerations during development and testing:
 * When a new field is added to an existing model, prevent future security issues when that field is a relational one (`Many2one`, `One2many`, `Reference` or even `Many2many`). If possible, don't put security control in field definition but in view `groups` definition. In python code, use `sudo()` if access to that fields is needed, but control from views is not guaranteed.
 * Always use global company record rules when `company_id` field is added. There are a lot of examples in Odoo & OCA addons.
 * Other record rules could be very complex and difficult to understand, but sometimes could be needed anyway. In that cases please look for Odoo Team experts advise.
+* Please remember: ACLs (usually defined in a `.csv` file) and security group won't be modified by admin users (`noupdate="0"`, that is default value), but record rules should be more flexible, so we'd define them under a `noupdate="1"` section.
 * When we define ACLs and record rules, and `sudo()` seems to be required, testing with low & high level access users is even more important!
 * When we define menus & `form` button actions, we should always ask ourselves about groups should be access such menus and actions. This also applies when accessing in general any Odoo model from other in python code.
 
